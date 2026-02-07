@@ -74,7 +74,7 @@ class SelfieExtension(
       execute: suspend (TestCase) -> TestResult
   ): TestResult {
     val file = snapshotFileFor(testCase)
-    val testName = testCase.name.name
+    val testName = testCase.descriptor.testParts().joinToString("-")
     val coroutineLocal = CoroutineDiskStorage(DiskStorageKotest(file, testName))
     return withContext(currentCoroutineContext() + coroutineLocal) {
       file.startTest(testName)
